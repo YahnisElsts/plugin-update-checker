@@ -285,6 +285,7 @@ if ( !class_exists(Scheduler::class, false) ):
 			remove_filter('cron_schedules', array($this, '_addCustomSchedule'));
 			remove_action('admin_init', array($this, 'maybeCheckForUpdates'));
 			remove_action('load-update-core.php', array($this, 'maybeCheckForUpdates'));
+			remove_action('upgrader_process_complete', array($this, 'upgraderProcessComplete'), 11);
 
 			if ( $this->cronHook !== null ) {
 				remove_action($this->cronHook, array($this, 'maybeCheckForUpdates'));
