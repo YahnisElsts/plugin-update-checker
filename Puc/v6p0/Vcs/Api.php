@@ -54,7 +54,7 @@ if ( !class_exists(Api::class, false) ):
 		/**
 		 * @var string|null The value of the "Authorization" header for API requests.
 		 */
-		protected $authorizationHeader = null;
+		private $authorizationHeader = null;
 
 		/**
 		 * @var string|null If set, add the "Authorization" header to update downloads that start with this prefix.

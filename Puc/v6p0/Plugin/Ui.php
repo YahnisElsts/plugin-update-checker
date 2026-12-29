@@ -170,7 +170,6 @@ if ( !class_exists(Ui::class, false) ):
 						'puc-github-http-error',
 						'puc-gitlab-http-error',
 						'puc-bitbucket-http-error',
-						'puc-forgejo-http-error',
 					);
 
 					foreach ($lastRequestApiErrors as $item) {

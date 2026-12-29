@@ -23,7 +23,6 @@ foreach (
 		'GitHubApi'    => Vcs\GitHubApi::class,
 		'BitBucketApi' => Vcs\BitBucketApi::class,
 		'GitLabApi'    => Vcs\GitLabApi::class,
-		'ForgejoApi'  => Vcs\ForgejoApi::class,
 	)
 	as $pucGeneralClass => $pucVersionedClass
 ) {

@@ -267,7 +267,6 @@ if ( !class_exists(PucFactory::class, false) ):
 					'github.com' => 'GitHub',
 					'bitbucket.org' => 'BitBucket',
 					'gitlab.com' => 'GitLab',
-					'codeberg.org' => 'Forgejo',
 				);
 				if ( isset($knownServices[$host]) ) {
 					$service = $knownServices[$host];
