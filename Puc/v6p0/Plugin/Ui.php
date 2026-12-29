@@ -172,6 +172,11 @@ if ( !class_exists(Ui::class, false) ):
 						'puc-bitbucket-http-error',
 					);
 
+					$questionableErrorCodes = apply_filters(
+						$this->updateChecker->getUniqueName('manual_check_questionable_error_codes'),
+						$questionableErrorCodes
+					);
+
 					foreach ($lastRequestApiErrors as $item) {
 						$wpError = $item['error'];
 						/** @var \WP_Error $wpError */
