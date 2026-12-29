@@ -100,7 +100,13 @@ if ( !class_exists(PucFactory::class, false) ):
 			} else {
 				//You can also use a VCS repository like GitHub.
 				$checkerClass = 'Vcs\\' . $type . 'UpdateChecker';
-				$apiClass = $service . 'Api';
+				//Is $service a fully-qualified class name?
+				if ( Utils::startsWith($service, '\\') ) {
+					$apiClass = $service;
+				} else {
+					//Otherwise, assume it's one of the built-in services like "GitHub" or "BitBucket".
+					$apiClass = $service . 'Api';
+				}
 			}
 
 			$checkerClass = self::getCompatibleClassVersion($checkerClass);
@@ -247,7 +253,8 @@ if ( !class_exists(PucFactory::class, false) ):
 		 * Get the name of the hosting service that the URL points to.
 		 *
 		 * @param string $metadataUrl
-		 * @return string|null
+		 * @return string|null Service name or a fully-qualified class name of the API client.
+		 *                     NULL if the URL doesn't point to a known service.
 		 */
 		private static function getVcsService($metadataUrl) {
 			$service = null;
