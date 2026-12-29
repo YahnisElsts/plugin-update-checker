@@ -128,7 +128,9 @@ if ( !class_exists(PucFactory::class, false) ):
 				return new $checkerClass($metadataUrl, $id, $slug, $checkPeriod, $optionName, $muPluginFile);
 			} else {
 				//VCS checker + an API client.
-				$apiClass = self::getCompatibleClassVersion($apiClass);
+				if ( !Utils::startsWith($apiClass, '\\') ) {
+					$apiClass = self::getCompatibleClassVersion($apiClass);
+				}
 				if ( $apiClass === null ) {
 					//phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error
 					trigger_error(esc_html(sprintf(
