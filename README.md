@@ -265,7 +265,7 @@ BitBucket doesn't have an equivalent to GitHub's releases, so the process is sli
 	);
 	//Optional: Add setAuthentication(...) and setBranch(...) as shown above.  
 	```
-	If you're using a self-hosted GitLab instance and [subgroups or nested groups](https://docs.gitlab.com/ce/user/group/subgroups/index.html), you have to tell the update checker which parts of the URL are subgroups:
+	If you're using a self-hosted GitLab instance and [subgroups or nested groups](https://docs.gitlab.com/user/group/subgroups/), you have to tell the update checker which parts of the URL are subgroups:
 	```php
 	use YahnisElsts\PluginUpdateChecker\v6p0\Vcs\PluginUpdateChecker;
 	use YahnisElsts\PluginUpdateChecker\v6p0\Vcs\GitLabApi;
